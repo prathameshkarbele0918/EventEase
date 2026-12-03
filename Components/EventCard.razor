@@ -1,0 +1,13 @@
+<article class="card">
+    <h2>@Event.Name</h2>
+    <p>@Event.Date.ToString("dd MMM yyyy") · @Event.Location</p>
+    <details><summary>Edit event details</summary>
+        <label>Event name <input @bind="Event.Name" /></label>
+        <label>Date <input type="date" @bind="Event.Date" /></label>
+        <label>Location <input @bind="Event.Location" /></label>
+    </details>
+    <a class="button" href="@($"register/{Event.Id}")">Register</a>
+</article>
+@code {
+    [Parameter, EditorRequired] public EventInfo Event { get; set; } = default!;
+}

@@ -1,0 +1,27 @@
+@page "/register/{Id:int}"
+@inject SessionState State
+<PageTitle>Register | EventEase</PageTitle>
+@if (State.FindEvent(Id) is EventInfo item)
+{
+    <h1>Register for @item.Name</h1>
+    <EditForm Model="model" OnValidSubmit="Register" FormName="registration">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <label for="name">Full name</label>
+        <InputText id="name" @bind-Value="model.Name" />
+        <ValidationMessage For="() => model.Name" />
+        <label for="email">Email address</label>
+        <InputText id="email" type="email" @bind-Value="model.Email" />
+        <ValidationMessage For="() => model.Email" />
+        <button type="submit">Register</button>
+    </EditForm>
+    <p role="status">@message</p>
+}
+else { <h1>Event not found</h1><a href="events">Browse events</a> }
+@code {
+    [Parameter] public int Id { get; set; }
+    private RegistrationModel model = new();
+    private string message = "";
+    protected override void OnParametersSet() { model = new(); message = ""; }
+    private void Register() { message = State.Register(Id, model) ? "Registration successful!" : "Registration failed or this email is already registered."; }
+}

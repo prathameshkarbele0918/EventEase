@@ -1,0 +1,7 @@
+@page "/"
+@inject SessionState State
+<PageTitle>EventEase | Home</PageTitle>
+<h1>Make every event count.</h1>
+<p>Discover events, register and track attendance in one place.</p>
+@if (!string.IsNullOrEmpty(State.CurrentUser)) { <p>Welcome, @State.CurrentUser!</p> }
+<a class="button" href="events">Explore events</a>

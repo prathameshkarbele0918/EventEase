@@ -1,0 +1,10 @@
+@page "/events"
+@inject SessionState State
+<PageTitle>Events | EventEase</PageTitle>
+<h1>Upcoming events</h1>
+<div class="cards">
+@foreach (var item in State.Events)
+{
+    <EventCard @key="item.Id" Event="item" />
+}
+</div>
